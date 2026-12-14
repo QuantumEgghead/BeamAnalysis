@@ -54,6 +54,44 @@ namespace BeamAnalysis.Tests
         }
 
         [TestMethod]
+        public void StressAtPositionTest()
+        {
+            Beam beam = new Beam(1000, 30, 50, 100, steel);
+            Assert.AreEqual(8.0, analyzer.CalculateStressAt(beam, 0), 0.0001);
+            Assert.AreEqual(4.0, analyzer.CalculateStressAt(beam, 500), 0.0001);
+            Assert.AreEqual(0.0, analyzer.CalculateStressAt(beam, 1000), 0.0001);
+        }
+
+        [TestMethod]
+        public void DeflectionAtPositionTest()
+        {
+            Beam beam = new Beam(1000, 30, 50, 100, steel);
+            Assert.AreEqual(0.0, analyzer.CalculateDeflectionAt(beam, 0), 0.0001);
+            Assert.AreEqual(0.166667, analyzer.CalculateDeflectionAt(beam, 500), 0.0001);
+            Assert.AreEqual(0.533333, analyzer.CalculateDeflectionAt(beam, 1000), 0.0001);
+        }
+
+        [TestMethod]
+        public void ZeroLoadAtPositionTest()
+        {
+            Beam beam = new Beam(1000, 30, 50, 0, steel);
+            Assert.AreEqual(0.0, analyzer.CalculateStressAt(beam, 500), 0.0001);
+            Assert.AreEqual(0.0, analyzer.CalculateDeflectionAt(beam, 500), 0.0001);
+        }
+
+        [TestMethod]
+        public void InvalidPositionTest()
+        {
+            Beam beam = new Beam(1000, 30, 50, 100, steel);
+            Assert.ThrowsException<ArgumentException>(() => analyzer.CalculateStressAt(beam, -1));
+            Assert.ThrowsException<ArgumentException>(() => analyzer.CalculateStressAt(beam, 1001));
+            Assert.ThrowsException<ArgumentException>(() => analyzer.CalculateDeflectionAt(beam, double.NaN));
+            Assert.ThrowsException<ArgumentException>(() => analyzer.CalculateDeflectionAt(beam, double.PositiveInfinity));
+            Assert.ThrowsException<ArgumentException>(() => analyzer.CalculateDeflectionAt(beam, -1));
+            Assert.ThrowsException<ArgumentException>(() => analyzer.CalculateDeflectionAt(beam, 1001));
+        }
+
+        [TestMethod]
         public void InvalidDimensionsTest()
         {
             Assert.ThrowsException<ArgumentException>(() => new Beam(0, 30, 50, 100, steel));

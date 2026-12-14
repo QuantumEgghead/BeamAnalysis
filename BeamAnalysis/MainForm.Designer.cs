@@ -17,6 +17,11 @@ namespace BeamAnalysis
         private System.Windows.Forms.Label forceLabel;
         private System.Windows.Forms.Label materialLabel;
         private System.Windows.Forms.Label noteLabel;
+        private System.Windows.Forms.Label positionLabel;
+        private System.Windows.Forms.TextBox positionBox;
+        private System.Windows.Forms.Button pointButton;
+        private System.Windows.Forms.Label pointResultsLabel;
+        private System.Windows.Forms.Panel graphPanel;
         private System.Windows.Forms.DataGridViewTextBoxColumn designColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn materialColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn lengthColumn;
@@ -59,6 +64,11 @@ namespace BeamAnalysis
             materialLabel.Name = "materialLabel";
             noteLabel = new System.Windows.Forms.Label();
             noteLabel.Name = "noteLabel";
+            positionLabel = new System.Windows.Forms.Label();
+            positionBox = new System.Windows.Forms.TextBox();
+            pointButton = new System.Windows.Forms.Button();
+            pointResultsLabel = new System.Windows.Forms.Label();
+            graphPanel = new System.Windows.Forms.Panel();
             designColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             designColumn.Name = "designColumn";
             materialColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -147,16 +157,16 @@ namespace BeamAnalysis
             widthColumn.HeaderText = "Width (mm)";
             heightColumn.HeaderText = "Height (mm)";
             forceColumn.HeaderText = "Force (N)";
-            stressColumn.HeaderText = "Stress (MPa)";
+            stressColumn.HeaderText = "Max Stress (MPa)";
             stressColumn.DefaultCellStyle.Format = "G5";
-            deflectionColumn.HeaderText = "Deflection (mm)";
+            deflectionColumn.HeaderText = "Max Deflection (mm)";
             deflectionColumn.DefaultCellStyle.Format = "G5";
             safetyColumn.HeaderText = "Factor of Safety";
 
             resultsGrid.Location = new System.Drawing.Point(16, 155);
-            resultsGrid.Size = new System.Drawing.Size(968, 250);
+            resultsGrid.Size = new System.Drawing.Size(968, 165);
             resultsGrid.Anchor = System.Windows.Forms.AnchorStyles.Top |
-                System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left |
+                System.Windows.Forms.AnchorStyles.Left |
                 System.Windows.Forms.AnchorStyles.Right;
             resultsGrid.AllowUserToAddRows = false;
             resultsGrid.AllowUserToDeleteRows = false;
@@ -168,20 +178,60 @@ namespace BeamAnalysis
             resultsGrid.Columns.AddRange(designColumn, materialColumn, lengthColumn,
                 widthColumn, heightColumn, forceColumn, stressColumn, deflectionColumn, safetyColumn);
             resultsGrid.TabIndex = 7;
+            resultsGrid.MultiSelect = false;
+            resultsGrid.SelectionChanged += ResultsGrid_SelectionChanged;
+
+            positionLabel.Name = "positionLabel";
+            positionLabel.AutoSize = true;
+            positionLabel.Location = new System.Drawing.Point(16, 337);
+            positionLabel.Text = "Position from fixed end (mm):";
+
+            positionBox.Name = "positionBox";
+            positionBox.Location = new System.Drawing.Point(201, 333);
+            positionBox.Size = new System.Drawing.Size(110, 23);
+            positionBox.TabIndex = 8;
+            positionBox.Enabled = false;
+            positionBox.TextChanged += PositionBox_TextChanged;
+
+            pointButton.Name = "pointButton";
+            pointButton.Location = new System.Drawing.Point(322, 330);
+            pointButton.Size = new System.Drawing.Size(128, 29);
+            pointButton.Text = "Calculate at Point";
+            pointButton.TabIndex = 9;
+            pointButton.Enabled = false;
+            pointButton.UseVisualStyleBackColor = true;
+            pointButton.Click += PointButton_Click;
+
+            pointResultsLabel.Name = "pointResultsLabel";
+            pointResultsLabel.AutoSize = true;
+            pointResultsLabel.Location = new System.Drawing.Point(16, 369);
+            pointResultsLabel.Text = "Select a design to view its graphs.";
+
+            graphPanel.Name = "graphPanel";
+            graphPanel.Location = new System.Drawing.Point(16, 393);
+            graphPanel.Size = new System.Drawing.Size(968, 242);
+            graphPanel.Anchor = System.Windows.Forms.AnchorStyles.Top |
+                System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left |
+                System.Windows.Forms.AnchorStyles.Right;
+            graphPanel.BackColor = System.Drawing.Color.White;
+            graphPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            graphPanel.Paint += GraphPanel_Paint;
+            graphPanel.Resize += GraphPanel_Resize;
 
             noteLabel.AutoSize = true;
-            noteLabel.Location = new System.Drawing.Point(16, 418);
+            noteLabel.Location = new System.Drawing.Point(16, 648);
             noteLabel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
             noteLabel.Text = "Linear elastic, small-deflection model. Factor of safety is based on bending yield only. N/A = zero load.";
 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             Font = new System.Drawing.Font("Segoe UI", 9F);
-            ClientSize = new System.Drawing.Size(1000, 450);
-            MinimumSize = new System.Drawing.Size(900, 360);
+            ClientSize = new System.Drawing.Size(1000, 680);
+            MinimumSize = new System.Drawing.Size(900, 650);
             Controls.AddRange(new System.Windows.Forms.Control[] { titleLabel, lengthLabel,
                 lengthBox, widthLabel, widthBox, heightLabel, heightBox, forceLabel, forceBox,
-                materialLabel, materialBox, addButton, clearButton, resultsGrid, noteLabel });
+                materialLabel, materialBox, addButton, clearButton, resultsGrid,
+                positionLabel, positionBox, pointButton, pointResultsLabel, graphPanel, noteLabel });
             AcceptButton = addButton;
             Name = "MainForm";
             Text = "Beam Analysis";
