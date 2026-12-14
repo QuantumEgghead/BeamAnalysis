@@ -290,7 +290,7 @@ namespace BeamAnalysis
             positionBox.TextChanged += PositionBox_TextChanged;
             // 
             // pointButton
-            //
+            // 
             pointButton.Enabled = false;
             pointButton.Location = new System.Drawing.Point(322, 330);
             pointButton.Name = "pointButton";
@@ -351,7 +351,7 @@ namespace BeamAnalysis
             MinimumSize = new System.Drawing.Size(900, 650);
             Name = "MainForm";
             StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            Text = "Beam Analysis Application";
+            Text = "Beam Analysis";
             ((System.ComponentModel.ISupportInitialize)resultsGrid).EndInit();
             ResumeLayout(false);
             PerformLayout();
