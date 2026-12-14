@@ -290,7 +290,7 @@ namespace BeamAnalysis
             positionBox.TextChanged += PositionBox_TextChanged;
             // 
             // pointButton
-            // 
+            //
             pointButton.Enabled = false;
             pointButton.Location = new System.Drawing.Point(322, 330);
             pointButton.Name = "pointButton";
